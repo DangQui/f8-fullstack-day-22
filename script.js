@@ -48,6 +48,23 @@ todoForm.onsubmit = (e) => {
   todoInput.focus();
 };
 
+// Xử lý XSS
+function escapeHTML(str) {
+  const escape = document.createElement("div");
+  escape.textContent = str;
+  return escape.innerHTML;
+}
+
+// // Hàm xử lý Escape HTML
+// function escapeHTML(str) {
+//   // const escape = document.querySelector("#escape");
+//   const escape = document.createElement("div");
+//   escape.textContent = str; // Tự động escape HTML
+//   const result = escape.innerHTML; // Lấy ra HTML
+//   // escape.innerHTML = "";
+//   return result;
+// }
+
 // Hàm xử lý Render
 function renderTask() {
   if (!tasks.length) {
@@ -58,7 +75,7 @@ function renderTask() {
   const html = tasks
     .map((task) => {
       return `<li>
-          <span class="task-title">${task.name}</span>
+          <span class="task-title">${escapeHTML(task.name)}</span>
           <div class="task-action">
           <button class="task-btn btn-edit">Edit</button>
           <button class="task-btn btn-done">Mark as done</button>
